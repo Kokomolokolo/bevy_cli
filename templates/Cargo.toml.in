@@ -1,0 +1,28 @@
+
+[dependencies]
+bevy = "0.20"
+
+# Dynamic linking for faster rebuilds (native only, wasm does not support it).
+# Comment out these two lines before distributing a release build.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+bevy = { version = "0.20", features = ["dynamic_linking"] }
+
+# Enable a small amount of optimization in the dev profile.
+[profile.dev]
+opt-level = 1
+
+# Enable a large amount of optimization in the dev profile for dependencies.
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+
+# Size-optimized profile for WASM only
+[profile.wasm-release]
+inherits = "release"
+opt-level = "z"
+lto = true
+codegen-units = 4
+strip = true
+panic = "abort"

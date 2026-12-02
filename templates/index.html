@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{name}}</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; }
+    canvas { display: block; margin: auto; }
+  </style>
+</head>
+<body>
+  <script type="module">
+    import init from "./{{name}}.js";
+    init().catch((error) => {
+      // winit uses an exception for control flow on the web; it is not a failure.
+      if (!String(error).includes("Using exceptions for control flow")) throw error;
+    });
+  </script>
+</body>
+</html>
